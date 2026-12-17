@@ -1,0 +1,333 @@
+/* Portfolio page: three papers, one screen each.
+   Pure white ground, black ink, one modern sans throughout. Blue marks what can be clicked.
+   Type: Google Sans Flex (open-licensed Google Font, kept in fonts/ so the page loads nothing from elsewhere).
+   <body class="apple"> switches to the device's own system font instead (San Francisco on Apple devices;
+   Apple does not license San Francisco for use as a web font, so it cannot be shipped with the page). */
+
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-weight: 300 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/google-sans-flex-var.woff2) format("woff2");
+}
+
+/* Used for one phrase only: the key term in the masthead. */
+@font-face {
+  font-family: "Stack Sans Notch";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/stack-sans-notch-400.woff2) format("woff2");
+}
+
+:root {
+  --ground: #fff;
+  --ink: #111113;
+  --soft: #6b6b70;
+  --rule: #e4e4e7;
+  --link: #0b57d0;
+  --link-soft: #eef3fd;
+  --accent: #fa5f00; /* key ideas only: the term in the masthead and one phrase per paper */
+  --font: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --edge: clamp(1.25rem, 4vw, 4.5rem);
+}
+
+body.apple {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(16px, 0.3vw + 14.5px, 19px);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+p { margin: 0; }
+
+/* Small grey labels. */
+.meta, .venue, .count, .contents, .links, .colophon, .abstract summary {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.meta a, .colophon a, .contents a, .links a { transition: color 150ms ease-out; }
+.meta a, .colophon a, .authors a, .venue a { color: var(--link); }
+.meta a:hover, .colophon a:hover, .authors a:hover, .venue a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.contents a:hover { color: var(--link); }
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  padding: clamp(1.75rem, 5vh, 3.25rem) var(--edge) clamp(1.75rem, 5vh, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  row-gap: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.name {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.meta { margin-top: 0.35rem; }
+.profiles { margin-top: 0.1rem; }
+
+.question {
+  font-weight: 400;
+  font-size: clamp(25px, 1.75vw + 7.5px, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  grid-row: span 2;
+}
+
+/* The key term: its own typeface and colour, upright. */
+.question em { font-family: "Stack Sans Notch", var(--font); font-weight: 400; font-style: normal; color: var(--accent); }
+/* A small sketched landmark after each city name, kept on the same line as the name. */
+.question .city { white-space: nowrap; }
+.question .symbol { display: inline-block; width: auto; height: 1.15em; margin-left: 0.2em; vertical-align: -0.2em; }
+/* Two parts: the goal, then what it means, a little apart. Each line breaks where the sentence does. */
+.question .part { display: block; text-wrap: balance; }
+.question .part + .part { margin-top: 0.45em; }
+.question .line { display: block; white-space: nowrap; }
+
+.contents {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  align-self: end;
+}
+
+.contents span { display: inline-block; width: 1.5em; color: var(--link); font-weight: 500; }
+
+/* ---------- One paper per screen ---------- */
+
+.paper {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(2rem, 6vh, 4.5rem) var(--edge);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The first paper shares the opening screen with the masthead, so it takes only the height it needs. */
+.paper:first-of-type { min-height: 0; }
+
+/* The third teaser is square, so it gets a narrower column and the text a wider one. */
+.paper.square { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+
+.plate { margin: 0; }
+
+.plate img, .plate video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+  object-fit: contain;
+}
+
+/* Wheat3DGS: two small field photos, always one column to the right of the 3D result, at every screen width.
+   Gaps scale with the page so the column stays as tall as the figure. */
+.with-field {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  column-gap: clamp(0.5rem, 1.4vw, 1.25rem);
+  align-items: center;
+}
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(0.35rem, 0.9vw, 0.75rem); }
+/* Rounded and a little muted, so the full-colour photos sit quietly beside the white-ground figure. */
+.field img { border-radius: 12%; filter: saturate(0.75) brightness(1.07) contrast(0.95); }
+
+.text { max-width: 33rem; }
+
+.count { margin-bottom: 1rem; }
+.count span { color: var(--link); font-weight: 500; }
+
+h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(24px, 1.2vw + 12px, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.venue { margin-top: 0.8rem; }
+
+/* Author list (sits between the title and the venue line). */
+.authors {
+  margin-top: 0.8rem;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.authors strong { color: var(--ink); font-weight: 500; }
+.authors a strong { color: inherit; }
+.authors + .venue { margin-top: 0.25rem; }
+
+.summary {
+  margin-top: clamp(1.4rem, 3.5vh, 2.2rem);
+  text-wrap: pretty;
+}
+
+/* The connecting sentence: larger, regular weight, behind a thin line. */
+.link-line {
+  margin-top: clamp(1.4rem, 3.5vh, 2rem);
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--ink);
+  font-size: 1.25em;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+/* One key phrase per paper, in the masthead's orange. Slightly heavier, since orange is harder to read at this size. */
+.link-line em { font-style: normal; font-weight: 500; color: var(--accent); }
+
+.links {
+  margin-top: clamp(1.4rem, 3.5vh, 2.2rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.6rem;
+}
+
+/* Links as quiet pills. */
+.links a {
+  color: var(--link);
+  font-weight: 500;
+  padding: 0.38em 0.95em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.links a:hover { background: var(--link-soft); border-color: var(--link); }
+.links.muted { margin-top: 1rem; }
+
+/* ---------- Abstract (third paper only) ---------- */
+
+.abstract { margin-top: clamp(1.4rem, 3.5vh, 2.2rem); }
+
+.abstract summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 500;
+  list-style: none;
+  display: inline-block;
+  padding: 0.38em 0.95em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.abstract summary:hover { background: var(--link-soft); border-color: var(--link); }
+.abstract summary::-webkit-details-marker { display: none; }
+.abstract summary::after { content: "  +"; color: var(--soft); }
+.abstract[open] summary::after { content: "  \2212"; }
+
+.abstract p {
+  margin-top: 1rem;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #3f3f46;
+}
+
+/* ---------- Further figures (third paper only) ---------- */
+
+/* The figures follow the third paper directly, so its section takes only the height it needs. */
+#changing-spaces { border-bottom: 0; min-height: 0; padding-bottom: clamp(3rem, 9vh, 5.5rem); }
+
+/* One figure per row, centred, at 78% of the row. */
+.figures {
+  padding: 0 var(--edge) clamp(3rem, 9vh, 5.5rem);
+  display: grid;
+  justify-items: center;
+  row-gap: clamp(3rem, 9vh, 5.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Thin line and small label that set the paper's own figures apart from the summary above. */
+.figures-label {
+  width: 78%;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.figures .figures-label + figure { margin-top: calc(1.6rem - clamp(3rem, 9vh, 5.5rem)); }
+
+.figures figure { margin: 0; width: 78%; }
+.figures img { display: block; width: 100%; height: auto; }
+.figures a { cursor: zoom-in; }
+
+.figures figcaption {
+  margin-top: 1.1rem;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Footer ---------- */
+
+.colophon { padding: 1.8rem var(--edge) 2.4rem; }
+
+/* ---------- Entrance ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  .masthead > :nth-child(2) { animation-delay: 0.08s; }
+  .masthead > :nth-child(3) { animation-delay: 0.16s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+
+/* The header sentence needs the full width before the papers do. */
+@media (max-width: 1000px) {
+  .masthead { grid-template-columns: minmax(0, 1fr); }
+  .question { grid-row: auto; }
+}
+
+/* Too narrow for the set lines: let them run on and wrap. */
+@media (max-width: 700px) {
+  .question .line { display: inline; white-space: normal; }
+}
+
+@media (max-width: 860px) {
+  .paper, .paper.square { grid-template-columns: minmax(0, 1fr); }
+  .paper { min-height: 0; row-gap: 1.6rem; align-items: start; }
+  .plate img, .plate video { max-height: none; }
+  .text { max-width: none; }
+  .figures figure, .figures-label { width: 100%; }
+}
+
+@media print {
+  .paper { min-height: 0; break-inside: avoid; }
+}
