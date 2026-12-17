@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 <p style="font-size: 17px;">
-I am a first-year PhD student at the Khoury College of Computer Sciences, Northeastern University, advised by Prof. <a href="https://khoury.northeastern.edu/home/eelhami/index.html" target="_blank">Ehsan Elhamifar</a>. I also work closely with Prof. <a href="https://ltorresa.github.io/home.html" target="_blank">Lorenzo Torresani</a>. Before Northeastern, I received my MSc in Data Science from ETH Zürich, where I worked on egocentric vision with Dr. <a href="https://xiwang1212.github.io/homepage/" target="_blank">Xi Wang</a>, Prof. <a href="https://people.inf.ethz.ch/marc.pollefeys/" target="_blank">Marc Pollefeys</a> at CVG, and Prof. <a href="https://insait.ai/prof-luc-van-gool/" target="_blank">Luc Van Gool</a> at CVL, as well as agriculture-vision projects with the <a href="https://www.datascience.ch" target="_blank">Swiss Data Science Center</a>. I obtained my dual B.S. in Data Science and Applied Mathematics from the University of Rochester 🐝
+I am a second-year PhD student at the Khoury College of Computer Sciences, Northeastern University, advised by Prof. <a href="https://khoury.northeastern.edu/home/eelhami/index.html" target="_blank">Ehsan Elhamifar</a>. I also work closely with Prof. <a href="https://ltorresa.github.io/home.html" target="_blank">Lorenzo Torresani</a>. Before Northeastern, I received my MSc in Data Science from ETH Zürich, where I worked on egocentric vision with Dr. <a href="https://xiwang1212.github.io/homepage/" target="_blank">Xi Wang</a>, Prof. <a href="https://people.inf.ethz.ch/marc.pollefeys/" target="_blank">Marc Pollefeys</a> at CVG, and Prof. <a href="https://insait.ai/prof-luc-van-gool/" target="_blank">Luc Van Gool</a> at CVL, as well as agriculture-vision projects with the <a href="https://www.datascience.ch" target="_blank">Swiss Data Science Center</a>. I obtained my dual B.S. in Data Science and Applied Mathematics from the University of Rochester 🐝
 </p>
 <p style="font-size: 17px;">
 My research interests lie in egocentric video understanding, AI task assistants, and 3D vision.
@@ -46,7 +46,7 @@ Publications
                 <a href="https://github.com/zdwww/EgoGaussian" target="_blank">Code</a>
                 <p></p>
                 <p>
-                    Recontruct 3D scenes and dynamically tracking 3D object motion from RGB egocentric input alone.
+                    Reconstructing 3D scenes and dynamically tracking 3D object motion from RGB egocentric input alone.
                 </p>
             </td>
         </tr>
